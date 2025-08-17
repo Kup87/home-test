@@ -1,0 +1,27 @@
+services:
+  app:
+    image: automaticbytes/demo-app
+    ports:
+      - "3100:3100"
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.54.0-jammy
+    working_dir: /work
+    depends_on:
+      - app
+    environment:
+      BASE_URL: "http://host.docker.internal:3100"
+      CI: "1"
+    volumes:
+      - ./:/work                           
+      - node_modules_e2e:/work/node_modules  
+      - ./.env:/work/.env:ro            
+    command: >
+      bash -lc "
+        npm ci &&
+        npx wait-on $$BASE_URL &&
+        npx playwright test
+      "
+
+volumes:
+  node_modules_e2e:
