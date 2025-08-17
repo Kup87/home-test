@@ -14,7 +14,7 @@ export const CREDENTIALS = {
 export const ROUTES = {
   home: '/home',
   login: '/login',
-  checkout: '/checkout',
+  form: '/checkout',
   grid: '/grid',
   search: '/search',
 };

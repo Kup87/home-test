@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 import dotenv from 'dotenv';
 import path from 'path';
-dotenv.config({ path: path.resolve(__dirname, '.env'), override: true,  quiet: true });
+dotenv.config({ path: path.resolve(__dirname, '.env'), override: true, quiet: true });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -35,14 +35,20 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /global\.setup\.ts/,
+    },
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], storageState: 'storage/auth.json', },
+      dependencies: ['setup']
     },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], storageState: 'storage/auth.json', },
+      dependencies: ['setup']
+    },
 
     // {
     //   name: 'webkit',
