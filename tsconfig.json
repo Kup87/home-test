@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+
+    "baseUrl": ".",                   
+    "paths": {
+      "@pages/*": ["pages/*"],          
+      "@utils/*": ["utils/*"]          
+    },
+
+    "types": ["node", "@playwright/test"],
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts", "../playwright.config.ts", "../login.spec.ts"]                
+}
