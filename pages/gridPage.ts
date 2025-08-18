@@ -1,4 +1,3 @@
-// pages/gridPage.ts
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './basePage';
 
