@@ -4,25 +4,31 @@ End-to-end tests for the demo web app using **Playwright** + **TypeScript**, wit
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 - [Git](https://git-scm.com/)
 - [Docker](https://www.docker.com/)
 - [Node.js 18+](https://nodejs.org/) (only required if running locally)
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone this repository
 
 git clone https://github.com/Kup87/home-test
 cd home-test
 
-### 2. Pull the demo web app image
+### 2. Set up environment variables
+
+This project uses environment variables for login credentials.
+Copy .env.example into a new file named .env
+Fill in the values with credentials provided in: https://github.com/automationapptest/home-test
+
+### 3. Pull the demo web app image
 
 docker pull automaticbytes/demo-app
 
-### 3. Run the tests inside Docker
+### 4. Run the tests inside Docker
 
 npm run test:docker
 
@@ -32,13 +38,13 @@ This will:
 * Run all Playwright tests in a clean Docker container
 * Stop containers when finished
 
-### 4. View the test report
+### 5. View the test report
 
 npm run report:docker
 
 ---
 
-## 💻 Running Locally (optional)
+## Running Locally (optional)
 
 1. Install dependencies: 
 
@@ -62,7 +68,7 @@ npx playwright show-report
 
 ---
 
-## 📜 Scripts
+## Scripts
 
 * `npm test` → Run all tests locally (headless)
 * `npm run test:headed` → Run tests locally in headed mode
@@ -71,7 +77,7 @@ npx playwright show-report
 
 ---
 
-## 🧩 Project Highlights
+## Project Highlights
 
 * **Playwright + TypeScript** for automation
 * **Page Object Model (POM)** structure (`pages/` folder)
