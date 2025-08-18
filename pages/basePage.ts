@@ -1,8 +1,8 @@
-import { Page, expect } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 export class BasePage {
     readonly page: Page;
-    
+
     constructor(page: Page) {
         this.page = page;
     }
@@ -14,4 +14,20 @@ export class BasePage {
     async waitForUrl(partial: RegExp | string) {
         await expect(this.page).toHaveURL(partial);
     }
+
+    async ensureCheckboxChecked(checkbox: Locator) {
+        await checkbox.setChecked(true, { force: true });
+    }
+
+    async ensureCheckboxUnchecked(checkbox: Locator) {
+        await checkbox.setChecked(false, { force: true });
+    }
+
+    async assertAlertMessage(expectedMessage: string): Promise<void> {
+        const dialog = await this.page.waitForEvent('dialog');
+        expect(dialog.type()).toBe('alert');
+        expect(dialog.message()).toBe(expectedMessage);
+        await dialog.accept();
+    }
+    
 }

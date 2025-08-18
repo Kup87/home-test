@@ -19,17 +19,17 @@ test.beforeEach(async ({ page }) => {
 test.describe('Login flow', () => {
   test('Login Success', async () => {
     await loginPage.login(CREDENTIALS.validUser);
-    await homePage.checkLoggedUser(CREDENTIALS.validUser.username);
+    await homePage.assertLoggedUser(CREDENTIALS.validUser.username);
   });
 
   test('Login Failure A — wrong username/password', async () => {
     await loginPage.login(CREDENTIALS.invalidUser);
-    await loginPage.checkErrorMessage('Wrong credentials')
+    await loginPage.assertErrorMessage('Wrong credentials')
   });
 
   test('Login Failure B — blank username & password', async () => {
     await loginPage.login({ username: '', password: '' });
-    await loginPage.checkErrorMessage('Fields can not be empty')
+    await loginPage.assertErrorMessage('Fields can not be empty')
   });
 
 });

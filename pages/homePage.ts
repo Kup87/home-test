@@ -9,7 +9,7 @@ export class HomePage {
      this.welcomeUser = page.locator('#welcome-message [data-id="username"]');
   }
 
-  async checkLoggedUser(username: string) {
+  async assertLoggedUser(username: string) {
     await expect(this.welcomeUser).toHaveText(username);
   }
   

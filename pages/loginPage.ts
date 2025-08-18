@@ -21,7 +21,7 @@ export class LoginPage extends BasePage{
     await this.signInBtn.click();
   }
 
-  async checkErrorMessage(message: string) {
+  async assertErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
 
