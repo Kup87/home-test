@@ -8,7 +8,6 @@ let basePage: BasePage;
 let formPage: FormPage;
 let orderPage: OrderPage;
 
-
 test.beforeEach(async ({ page }) => {
   basePage = new BasePage(page);
   formPage = new FormPage(page);
@@ -42,6 +41,6 @@ test.describe('Cart functionality', () => {
     const sumOfProducts = await formPage.sumCartItems();
     const total = await formPage.getCartTotal();
     expect(sumOfProducts).toBe(total);
-  })
+  });
 
-})
+});

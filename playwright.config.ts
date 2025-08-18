@@ -34,10 +34,12 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+
     {
       name: 'setup',
       testMatch: /global\.setup\.ts/,
     },
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: 'storage/auth.json', },
@@ -50,20 +52,35 @@ export default defineConfig({
       dependencies: ['setup']
     },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], storageState: 'storage/auth.json', },
+      dependencies: ['setup']
+    },
 
     /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+     {
+       name: 'Mobile Chrome',
+       use: { ...devices['Pixel 5'], storageState: 'storage/auth.json', },
+      dependencies: ['setup']
+     },
+     
+     {
+      name: 'Mobile Chrome (Galaxy S25)',
+      use: {
+        ...devices['Pixel 7'],                 // good Android+Chrome baseline
+        viewport: { width: 1080, height: 2340 }, // S25-ish layout size
+        deviceScaleFactor: 3,                  // typical modern Galaxy DPR
+        storageState: 'storage/auth.json',
+      },
+      dependencies: ['setup'],
+    },
+
+     {
+       name: 'Mobile Safari',
+       use: { ...devices['iPhone 12'], storageState: 'storage/auth.json', },
+      dependencies: ['setup'] 
+     },
 
     /* Test against branded browsers. */
     // {

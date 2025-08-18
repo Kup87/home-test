@@ -6,14 +6,12 @@ import { SearchPage } from '@pages/searchPage';
 let basePage: BasePage;
 let searchPage: SearchPage;
 
-
 test.beforeEach(async ({ page }) => {
     basePage = new BasePage(page);
     searchPage = new SearchPage(page);
 
     await basePage.navigateTo(ROUTES.search);
 });
-
 
 test.describe('Search functionality', async () => {
 
@@ -24,14 +22,12 @@ test.describe('Search functionality', async () => {
         await searchPage.verifyResult(searchPage.successMessage, word);
     })
 
-
     test('Search Empty', async () => {
         const word = '';
 
         await searchPage.searchFor(word);
         await searchPage.verifyResult(searchPage.errorForEmptyMessage);
     })
-
 })
 
 

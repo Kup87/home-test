@@ -4,7 +4,9 @@
   "description": "",
   "scripts": {
     "test": "npx playwright test",
-    "test:docker": "docker compose up --exit-code-from e2e --abort-on-container-exit"
+    "test:headed": "npx playwright test --headed",
+    "test:docker": "docker compose up --exit-code-from e2e --abort-on-container-exit",
+    "report:docker": "npx playwright show-report"
   },
   "keywords": [],
   "author": "",

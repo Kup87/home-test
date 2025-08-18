@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './basePage';
 
-export class LoginPage extends BasePage{
+export class LoginPage extends BasePage {
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly signInBtn: Locator;
@@ -11,7 +11,7 @@ export class LoginPage extends BasePage{
     super(page);
     this.usernameInput = page.locator('#username');
     this.passwordInput = page.locator('#password');
-    this.signInBtn     = page.locator('#signin-button');
+    this.signInBtn = page.locator('#signin-button');
     this.errorMessage = page.locator('#message')
   }
 
@@ -24,5 +24,4 @@ export class LoginPage extends BasePage{
   async assertErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
-
 }

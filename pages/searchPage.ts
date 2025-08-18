@@ -18,20 +18,18 @@ export class SearchPage extends BasePage {
         this.submitSearchBtn = page.locator('form.example button[type="submit"]');
     }
 
-
-
     async searchFor(word: string) {
         await this.searchBar.fill(word);
         await this.submitSearchBtn.click();
     }
 
     async verifyResult(prefix: string, word?: string) {
-        await expect(this.searchResult).toHaveText(
-            new RegExp(`${prefix}\\s+${word}$`, 'i')
-        );
+        if (word) {
+            await expect(this.searchResult).toHaveText(
+                new RegExp(`${prefix}\\s+${word}$`, 'i')
+            );
+        } else {
+            await expect(this.searchResult).toHaveText(prefix);
+        }
     }
-
-
-
-
 }

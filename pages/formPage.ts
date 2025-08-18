@@ -43,7 +43,6 @@ export class FormPage extends BasePage {
         // Cart
         this.cartItems = page.locator('.container p:has(a) .price');
         this.cartTotal = page.locator('.container p:has-text("Total") .price');
-
     }
 
     async fillFormCompletely() {

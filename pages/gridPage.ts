@@ -65,5 +65,4 @@ export class GridPage extends BasePage {
             expect(price).not.toEqual('');
         }
     }
-
 }

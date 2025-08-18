@@ -6,11 +6,10 @@ export class HomePage {
 
   constructor(page: Page) {
     this.page = page;
-     this.welcomeUser = page.locator('#welcome-message [data-id="username"]');
+    this.welcomeUser = page.locator('#welcome-message [data-id="username"]');
   }
 
   async assertLoggedUser(username: string) {
     await expect(this.welcomeUser).toHaveText(username);
   }
-  
 }

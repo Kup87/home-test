@@ -20,7 +20,7 @@ services:
       bash -lc "
         npm ci &&
         npx wait-on $$BASE_URL &&
-        npx playwright test
+        npx playwright test --reporter=html
       "
 
 volumes:

@@ -29,5 +29,4 @@ export class BasePage {
         expect(dialog.message()).toBe(expectedMessage);
         await dialog.accept();
     }
-    
 }
