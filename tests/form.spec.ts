@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { test } from '@playwright/test';
 import { ROUTES } from '../utils/data';
 import { BasePage } from '../pages/basePage';
 import { FormPage } from '@pages/formPage';
@@ -28,9 +28,9 @@ test.describe('Check out flow', () => {
   test('Checkout Form Alert', async () => {
     await formPage.fillFormCompletely();
     await basePage.ensureCheckboxUnchecked(formPage.shippingAddressCheckbox);
-    const alertDialog = basePage.assertAlertMessage('Shipping address same as billing checkbox must be selected.');
+    const assertAlertDialog = basePage.assertAlertMessage('Shipping address same as billing checkbox must be selected.');
     await formPage.formSubmissionButton.click();
-    await alertDialog;
+    await assertAlertDialog;
   });
 
 });
@@ -40,7 +40,7 @@ test.describe('Cart functionality', () => {
   test('Cart Total Test', async () => {
     const sumOfProducts = await formPage.sumCartItems();
     const total = await formPage.getCartTotal();
-    expect(sumOfProducts).toBe(total);
+    await basePage.assertNumberEqual(sumOfProducts,total)
   });
 
 });

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { test } from '@playwright/test';
 import { ROUTES } from '../utils/data';
 import { BasePage } from '../pages/basePage';
 import { GridPage } from '@pages/gridPage';
@@ -17,8 +17,9 @@ test.describe('Menu - Grid visualization', () => {
 
     test('Check a specific item', async () => {
         const item = gridPage.getItem(7);
-        await expect(item.menuItemName).toHaveText(/Super Pepperoni/i);
-        await expect(item.menuItemPrice).toHaveText('$10');
+        await basePage.assertTextMatches(item.menuItemName, /Super Pepperoni/i);
+        await basePage.assertTextMatches(item.menuItemPrice, '$10');
+
     });
 
     test('All items have non-empty title, price, image and button', async () => {
